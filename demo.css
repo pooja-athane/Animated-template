@@ -1,0 +1,151 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+:root {
+    --left: 0px;
+    --color: rgb(147, 147, 227);
+}
+
+body {
+    min-width:100vh;
+    /* width: 100vw; */
+    background-color: linear-gradient;
+    color: black;
+    margin: 0;
+    /* position: relative; */
+    background-image: linear-gradient(to right, #cdcdcdcc, #abdee9cc);
+    background-size: 200% 200%;
+  transition: 0.8s ease-in-out;
+}
+
+.header {
+
+    width: min(500px, 90vh);
+    padding-top: 50px;
+    margin: auto;
+    height: 0px;
+    /* padding-left: 4rem; */
+    
+}
+.left h1,
+h2{
+    padding-left: 14rem;
+}
+
+.left h1 {
+    font-family: sans-serif;
+    font-size: 9vw;
+    transition: 0.8s;
+    color: var(--color);
+    line-height: 0.8em;
+    /* padding-left: 4rem; */
+}
+
+.left h2 {
+    font-size: 6vw;
+    transition: 0.8s;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(97, 97, 216);
+    transform: -webkit-text-stroke-width 0.8s;
+    animation: abc 3s ease-in-out alternate-reverse infinite;
+    /* padding-left: 4rem; */
+}
+
+@keyframes abc {
+    from {
+        -webkit-text-stroke-color: red;
+    }
+
+    to {
+        -webkit-text-stroke-color: blue;
+    }
+}
+
+.container {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+}
+
+.product {
+    position: absolute;
+    /* height: 500px; */
+    width: 500px;
+    background-color: brown;
+    left: 50%;
+    transform: translateX(-50%);
+   z-index: 2;
+    transition: 0.7s;
+    top: 170px;
+
+}
+
+.product .mockup {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -30%;
+
+}
+
+/* .mockup{
+--left:0px;
+
+    background: 
+    var(--url) var(--left),
+    url(mocku.png);
+    background-size: auto 100%;
+    width: 300px;
+    transition: 0.8s;
+    mask-image: url(mocku.png);
+} */
+
+.mockup {
+  --left: 0px;
+  background: 
+     var(--url) var(--left),
+     url(mocku.png);
+  background-size: auto 100%;
+  width: 280px;
+  /* height: 400px; */
+  aspect-ratio: 2/4;
+  background-blend-mode: multiply;
+  mask-image: url(mocku.png);
+  mask-size: auto 100%;
+  transition: 0.8s;
+}
+.mockup:nth-child(2) {
+  opacity: 0;
+}
+
+.product:hover {
+  bottom: 350px;
+}
+
+.product:hover .mockup:nth-child(2) {
+  opacity: 1;
+  --left: 1000px;
+}
+
+.product:hover .mockup:nth-child(1) {
+  --left: 1000px;
+  opacity: 0;
+} 
+body:has(.product:hover) {
+  --color: #321066;
+
+}
+/* .rock{
+    position: relative;
+    height: 100vh;
+} */
+ .rockc{
+
+    position: absolute;
+    bottom: 100px;
+    padding-left: px;
+    left: 38%;
+ }
